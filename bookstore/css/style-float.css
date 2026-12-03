@@ -1,0 +1,409 @@
+@charset "UTF-8";
+/* ==========================================================
+   叮叮书店首页样式表
+   布局手段：float（浮动分栏）+ position（定位）
+   ========================================================== */
+
+/* ---------- 图标字体 FontAwesome ---------- */
+@font-face {
+    font-family: "FontAwesome";
+    src: url("../fonts/fontawesome-webfont.woff2") format("woff2"),
+         url("../fonts/fontawesome-webfont.woff") format("woff"),
+         url("../fonts/fontawesome-webfont.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+[class^="icon-"], [class*=" icon-"] {
+    font-family: "FontAwesome";
+    font-style: normal;
+    font-weight: normal;
+    display: inline-block;
+}
+.icon-cart::before    { content: "\f07a"; }  /* 购物车 */
+.icon-classify::before{ content: "\f0c9"; }  /* 图书分类 */
+.icon-book::before    { content: "\f02d"; }  /* 本周推荐 */
+.icon-new::before     { content: "\f055"; }  /* 最近新书 */
+.icon-sale::before    { content: "\f295"; }  /* 最近促销 */
+.icon-sell::before    { content: "\f091"; }  /* 畅销图书 */
+.icon-partner::before { content: "\f0c0"; }  /* 合作伙伴 */
+.icon-about::before   { content: "\f05a"; }  /* 关于书店 */
+.icon-contact::before { content: "\f0e0"; }  /* 客户服务 */
+
+/* ---------- 全局Reset与公共类 ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font: 14px/1.6 "Microsoft YaHei", "微软雅黑", Arial, sans-serif;
+    color: #333;
+    background: #f2f2f2;
+}
+ul, ol { list-style: none; }
+img { border: none; vertical-align: middle; }
+a { text-decoration: none; color: #333; }
+a:hover { color: #5c9a10; }
+h3, h4 { font-weight: bold; }
+
+/* class="center" 用于将元素居中（固定宽度盒子） */
+.center { width: 1000px; margin: 0 auto; }
+/* class="full-width" 用于元素整个屏幕宽度加背景颜色 */
+.full-width { width: 100%; background: #8fc31f; }
+
+/* ---------- 顶部广告 ---------- */
+#top-advert { text-align: center; font-size: 0; background: #fff; }
+#top-advert img { max-width: 100%; }
+
+/* ---------- 黏性定位：固定页眉与导航 ---------- */
+#sticky { position: sticky; top: 0; z-index: 999; }
+
+/* ---------- 页眉：logo / 站内搜索 / 购物车 三栏浮动 ---------- */
+header#page-top { overflow: hidden; padding: 12px 0; }
+#logo { float: left; margin-right: 40px; }
+#logo img { height: 56px; }
+
+/* 站内搜索（表单内元素同行浮动） */
+#search { float: left; margin-top: 12px; }
+#search input {
+    float: left;
+    width: 400px; height: 36px;
+    border: 1px solid #ccc; border-right: none;
+    padding: 0 10px;
+    outline: none;
+}
+#search button {
+    float: left;
+    width: 90px; height: 36px;
+    border: none;
+    background: #8fc31f; color: #fff;
+    font-size: 14px; cursor: pointer;
+}
+#search button:hover { background: #71a81e; }
+
+/* 购物车：position:relative 作下拉列表的定位父级 */
+#cart { float: right; margin-top: 8px; }
+#cart-position { position: relative; cursor: pointer; color: #fff; }
+#cart-position > .icon-cart { font-size: 28px; color: #fff; }
+#cart sup { color: #fff; font-size: 12px; }
+
+/* 购物车下拉列表：position:absolute 悬挂，hover 时显示 */
+#dropdown-cart {
+    display: none;
+    position: absolute;
+    top: 100%; right: 0;
+    width: 280px;
+    background: #fff;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+    z-index: 1000;
+}
+#cart-position:hover #dropdown-cart { display: block; }
+#dropdown-cart li { overflow: hidden; padding: 10px; border-bottom: 1px dashed #ddd; }
+.cart-thumb { float: left; width: 60px; }
+.cart-thumb img { width: 60px; height: 60px; }
+.cart-title { float: left; margin-left: 10px; font-size: 13px; }
+.cart-title span { color: #999; font-size: 12px; }
+#btn-cart { text-align: center; background: #8fc31f; }
+#btn-cart a { color: #fff; }
+
+/* ---------- 导航菜单：li 浮动 + 子菜单绝对定位 ---------- */
+nav { background: #9ccc47; }
+nav > ul > li { float: left; width: 20%; position: relative; }
+nav > ul > li > a {
+    display: block;
+    line-height: 44px;
+    text-align: center;
+    color: #fff;
+    font-size: 15px;
+}
+nav > ul > li:first-child > a,
+nav > ul > li:hover > a { background: #71a81e; }
+/* 二级下拉菜单 */
+nav li ul {
+    display: none;
+    position: absolute;
+    left: 0; top: 100%;
+    width: 100%;
+    background: #fff;
+    border: 1px solid #8fc31f;
+    z-index: 1000;
+}
+nav li:hover ul { display: block; }
+nav li ul li a {
+    display: block;
+    line-height: 32px;
+    text-align: center;
+    color: #555;
+    font-size: 13px;
+}
+nav li ul li a:hover { background: #eef7dc; }
+
+/* ---------- 内容区：清浮动容器 ---------- */
+main { background: #fff; }
+#main-content { overflow: hidden; padding: 0 10px 15px; }
+#main-content-top { height: 0; }
+
+/* ---------- 第一行：图书分类 | 横幅广告 | 用户+快报 ---------- */
+/* 图书分类（左栏，float:left） */
+#classify {
+    float: left;
+    width: 220px;
+    height: 330px;          /* 与横幅等高，保证两行内容整齐衔接 */
+    overflow: hidden;
+    border: 1px solid #eee;
+    padding: 10px;
+    background: #fff;
+}
+#classify > h3 { color: #4f8a10; font-size: 15px; padding-bottom: 6px; }
+#classify > ul > li { font-weight: bold; margin: 8px 0 4px; }
+#classify ul ul { overflow: hidden; }
+#classify ul ul li {
+    float: left;              /* 子分类横向排列 */
+    margin-right: 10px;
+    font-weight: normal;
+    font-size: 12px;
+}
+#classify ul ul li a { color: #666; }
+
+/* 横幅广告（float:left，position:relative 作为页码定位父级） */
+#banner {
+    float: left;
+    width: 530px;           /* 220+8+530+222=980，恰好占满一行 */
+    margin-left: 8px;
+    position: relative;
+}
+#banner img { width: 100%; height: 330px; object-fit: cover; }
+/* 轮播页码：absolute 定位到横幅底部居中，li 浮动排列 */
+#banner-nav {
+    position: absolute;
+    bottom: 8px; left: 50%;
+    margin-left: -55px;
+    width: 110px;
+}
+#banner-nav li { float: left; margin-left: 6px; }
+#banner-nav li:first-child { margin-left: 0; }
+#banner-nav li a {
+    display: block;
+    width: 18px; height: 18px;
+    line-height: 18px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .85);
+    color: #5c9a10;
+    text-align: center;
+    font-size: 12px;
+}
+#banner-nav li.on a,
+#banner-nav li a:hover { background: #8fc31f; color: #fff; }
+
+/* 用户 + 快报（右栏，float:right） */
+#user-news { float: right; width: 222px; }
+#user {
+    border: 1px solid #eee;
+    text-align: center;
+    padding: 8px;
+    background: #fff;
+}
+#date-time { font-size: 12px; color: #999; }
+#user h3 { color: #5c9a10; margin: 4px 0; }
+#user div { margin: 4px 0; font-size: 13px; }
+/* 第二个 div 内是"新人福利 / VIP会员"按钮 */
+#user div:last-of-type a {
+    display: inline-block;
+    padding: 2px 12px;
+    margin: 0 3px;
+    background: #e23c3c;
+    color: #fff;
+    border-radius: 12px;
+    font-size: 12px;
+}
+#user div:last-of-type a:hover { color: #fff; background: #c22a2a; }
+
+#news {
+    border: 1px solid #eee;
+    background: #fff;
+    margin-top: 8px;
+    padding: 8px 10px;
+}
+#news h4 {
+    color: #4f8a10;
+    border-bottom: 2px solid #8fc31f;
+    padding-bottom: 5px;
+    margin-bottom: 5px;
+}
+#news li {
+    background: url(../images/bullet.png) no-repeat left center;
+    padding-left: 15px;
+    font-size: 12px;
+    line-height: 25px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ---------- 第二行：左侧图书区 float:left + 右侧边栏 float:right ---------- */
+#main-content-left { float: left; width: 766px; }
+aside { float: right; width: 204px; }
+
+/* 栏目标题条：查看更多 浮动到右端 */
+.title {
+    position: relative;
+    background: #dceeb4;
+    height: 36px; line-height: 36px;
+    padding-left: 10px;
+    margin: 12px 0 10px;
+}
+.title h3 { display: inline; font-size: 15px; color: #4f8a10; }
+.title h3 .icon-book, .title h3 .icon-new,
+.title h3 .icon-sale, .title h3 .icon-sell,
+.title h3 .icon-partner, .title h3 .icon-about { margin-right: 6px; }
+.title > a {
+    float: right;
+    height: 36px;
+    padding: 0 16px;
+    background: #8fc31f;
+    color: #fff;
+    font-size: 13px;
+}
+.title > a:hover { background: #71a81e; color: #fff; }
+.title-cover { clear: both; height: 0; }
+
+/* 通用图书卡片 */
+.content { overflow: hidden; }
+.content-item {
+    float: left;
+    width: 25%;
+    padding: 6px;
+    text-align: center;
+    position: relative;   /* 角标、悬浮简介的定位父级 */
+}
+.content-item img { width: 160px; height: 160px; }
+.content-item h3 {
+    font-size: 13px;
+    line-height: 20px;
+    height: 40px;
+    overflow: hidden;
+    margin: 4px 0;
+}
+.content-item > div > span {
+    font-size: 12px;
+    color: #d9534f;
+    margin-right: 8px;
+}
+.content-item del { color: #999; }
+.content-item .icon-cart { color: #8fc31f; cursor: pointer; }
+.content-item .icon-cart:hover { color: #71a81e; }
+
+/* "新"角标：absolute 定位到封面左上角 */
+.mark {
+    position: absolute;
+    left: 10px; top: 10px;
+    width: 28px; height: 28px;
+    line-height: 28px;
+    background: #8fc31f;
+    color: #fff;
+    border-radius: 50%;
+    font-size: 13px;
+    z-index: 5;
+}
+/* 折扣角标 */
+.mark1 {
+    position: absolute;
+    left: 10px; top: 10px;
+    width: 34px; height: 34px;
+    line-height: 34px;
+    background: #e0436f;
+    color: #fff;
+    border-radius: 50%;
+    font-size: 12px;
+    z-index: 5;
+}
+
+/* 本周推荐：默认隐藏的简介，hover 时绝对定位浮出 */
+.description-text { display: none; }
+.content-item:hover .description-text {
+    display: block;
+    position: absolute;
+    left: 6px; top: 175px;
+    width: 180px;
+    background: #fff;
+    border: 1px solid #8fc31f;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .2);
+    padding: 8px;
+    z-index: 20;
+    text-align: left;
+}
+.description-text p { font-size: 12px; color: #666; line-height: 1.7; }
+
+/* ---------- 右侧边栏 ---------- */
+/* 畅销图书：序号用浮动色块 */
+#best-selling { background: #fff; }
+#best-selling ul { counter-reset: sell; padding: 0 10px; }
+#best-selling li {
+    padding: 8px 0;
+    border-bottom: 1px dashed #ddd;
+    font-size: 13px;
+    position: relative;
+}
+#best-selling li::before {
+    counter-increment: sell;
+    content: counter(sell);
+    float: left;                       /* 序号块浮动 */
+    width: 20px; height: 20px;
+    line-height: 20px;
+    margin-right: 8px;
+    background: #8fc31f;
+    color: #fff;
+    text-align: center;
+}
+#best-selling .curr { display: none; }
+#best-selling li:hover .curr {
+    display: block;
+    position: absolute;
+    left: 0; top: 100%;
+    width: 240px;
+    background: #fff;
+    border: 1px solid #8fc31f;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .2);
+    padding: 10px;
+    z-index: 20;
+}
+#best-selling .curr img { float: left; width: 80px; height: 110px; }
+#best-selling .p-name { float: left; margin-left: 10px; width: 130px; font-size: 12px; }
+#best-selling .p-name strong { display: block; color: #d9534f; }
+#best-selling .p-name del { color: #999; }
+
+#partner { margin-top: 15px; }
+#partner .title { margin-top: 0; }
+#partner li { padding: 4px 12px; font-size: 13px; }
+
+#about { margin-top: 15px; }
+#about img { width: 100%; height: 130px; object-fit: cover; }
+#about p { font-size: 12px; color: #666; padding: 6px 2px; }
+
+/* ---------- 页脚：四栏浮动 ---------- */
+footer { overflow: hidden; padding: 18px 0; }
+footer .col {
+    float: left;
+    width: 25%;
+    text-align: center;
+    color: #fff;
+}
+footer .col h4 { color: #fff; margin-bottom: 6px; }
+footer .col a { display: block; color: #ecf6d8; font-size: 12px; line-height: 24px; }
+footer .col a:hover { color: #fff; }
+
+/* ---------- 版权信息 ---------- */
+#copyright {
+    width: 100%;                 /* 覆盖 .center 的定宽，撑满整行 */
+    background: #71a81e;
+    color: #fff;
+    text-align: center;
+    padding: 8px 0;
+    font-size: 13px;
+}
+address {
+    font-style: normal;
+    text-align: center;
+    background: #71a81e;
+    color: #dceeb4;
+    font-size: 12px;
+    padding: 0 0 12px;
+}
