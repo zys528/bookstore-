@@ -1,0 +1,346 @@
+@charset "UTF-8";
+/* ==========================================================
+   叮叮书店首页样式表
+   第 1、2 部分：教材 10.6 首页布局样式设计（CSS 网格 grid + 伸缩盒 flex）
+   第 3、4 部分：教材 11.6 首页外观样式设计（hsl 配色、文本、页眉、内容外观）
+   第 5 部分：教材 12.5 首页伪类和伪元素样式设计（::before 图标、计数器、:hover）
+   ========================================================== */
+
+/* ==========================================================
+   1. 通用样式
+   ========================================================== */
+/* 公共 */
+/* 清除所有元素默认的内、外边界 */
+* { padding: 0px; margin: 0px; }
+/* 目前基于安卓的移动设备逻辑分辨率最小宽度为320px，margin: 0 auto 将整个页面内容自动居中 */
+.center { width: 100%; max-width: 1280px; min-width: 320px; margin: 0 auto; }
+img { width: 100%; height: 100%; border: 0px; }
+.full-width { width: 100%; }
+
+/* ==========================================================
+   2. 布局
+   ========================================================== */
+/* 1) 顶部广告 */
+/* 顶部广告 */
+#top-advert a { display: flex; flex-flow: row nowrap; }
+
+/* 2) 页眉 */
+/* 页眉采用网格布局，网格模板区域定位，站内搜索占3列 */
+#page-top {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: 100px;
+    grid-template-areas: "lg sr sr sr cr";
+}
+/* logo 网格项目内容居中 */
+#logo { justify-self: center; align-self: center; grid-area: lg; }
+/* 站内搜索网格项目内容居中 */
+#search { justify-self: center; align-self: center; grid-area: sr; }
+/* 购物车网格项目内容居中 */
+#cart { align-self: center; justify-self: center; grid-area: cr; }
+
+/* 3) 导航菜单 */
+/* 导航菜单 */
+nav {
+    border-bottom: 1px solid hsl(0, 50%, 100%);
+    border-top: 1px solid hsl(0, 50%, 100%);
+}
+/* 一级菜单横向平分，并作为二级菜单的定位父级 */
+nav > ul { display: flex; flex-flow: row nowrap; }
+nav > ul > li { flex: 1; position: relative; text-align: center; }
+
+/* 4) 内容 */
+/* 内容顶部采用网格布局，网格线定位 */
+#main-content-top { display: grid; grid-template-columns: repeat(5, 1fr); }
+/* 图书分类的子列表设为伸缩盒，按行显示，一般情况下内边距理想的视觉距离为12px */
+#classify { padding: 12px 12px 0 12px; }
+/* 教材原文为 #classify ul（会连一级分类一起横排），这里限定为二级分类列表 */
+#classify ul ul { display: flex; flex-flow: row wrap; }
+#classify ul ul li { margin: 2px; }
+/* 横幅广告占3列（教材原文 grid-column: end span 3 为非法值，此处改为 span 3） */
+#banner { grid-column: span 3; margin: 0px 1px; position: relative; }
+/* 用户部分设为伸缩盒，按列显示 */
+#user {
+    display: flex;
+    flex-flow: column wrap;
+    align-items: center;
+    justify-content: space-evenly;
+    margin-bottom: 12px;
+}
+
+/* 主要内容设为伸缩盒，按行显示 */
+#main-content { display: flex; flex-flow: row wrap; margin: 1px 0px; }
+/* 左边内容扩展比例为 4 */
+#main-content-left { flex: 4; margin-right: 1px; padding: 12px; }
+/* 本周推荐、最近新书、最近促销的内容设为伸缩盒，按行显示，不能换行 */
+.content { display: flex; flex-flow: row nowrap; margin-bottom: 10px; }
+/* 设置本周推荐、最近新书、最近促销内容单元为包含块 */
+.content-item { position: relative; box-sizing: border-box; padding: 0 2px; flex: 1; }
+/* 设置本周推荐、最近新书、最近促销内容单元显示内容为伸缩盒，按列显示，不能换行 */
+.description, .recommend-description, .new-description {
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+    position: relative;
+}
+/* 本周推荐、最近新书、最近促销内容单元显示内容中的单价信息靠左对齐 */
+.description span, .recommend-description span, .new-description span { align-self: flex-start; }
+/* 右边栏扩展比例为 1 */
+aside { flex: 1; padding: 12px; }
+/* 关于书店设为伸缩盒，按行显示，可以换行，这样文字显示在下一行 */
+#about .content { flex-flow: row wrap; }
+
+/* 5) 页脚 */
+/* 页脚设为伸缩盒，内容单元按行显示 */
+footer {
+    display: flex;
+    flex-flow: row wrap;
+    min-height: 100px;
+    align-items: flex-start;
+    padding: 20px;
+}
+/* 页脚内容单元的显示内容设为伸缩盒，按列显示 */
+footer .col { flex: 1; display: flex; flex-flow: column; align-items: center; }
+
+/* 6) 版权信息 */
+/* 版权信息设为伸缩盒，内容单元按列显示 */
+#copyright { display: flex; justify-content: center; align-items: center; flex-flow: column; }
+#copyright img { max-width: 80px; }
+
+/* ==========================================================
+   3. 外观样式（教材 11.6 “叮叮书店”项目首页外观样式设计）
+   颜色统一改用 hsl() 表示：hsl(85, 60%, 60%) 为主色调
+   ========================================================== */
+
+/* ---------- 1. 文本 ---------- */
+/* 文本 */
+* { font-family: "微软雅黑", sans-serif; color: hsl(150, 40%, 25%); list-style-type: none; }
+p { text-indent: 2rem; }
+
+/* ---------- 2. 页眉 ---------- */
+/* 页眉和导航菜单黏性定位，位于页面顶部 */
+#sticky{position: sticky; top:0; z-index: 100; width: 100%;}
+/* 设置 .full-width 元素整个宽度背景颜色 */
+.full-width { background-color: hsl(85, 60%, 60%); }
+/* 站内搜索外观 */
+#search {width:80%; min-width:320px; height: 100%;}
+#search form{display: flex; flex-flow: row nowrap; height: 100%; justify-content: center; align-items: center;}
+#search input[type="search"] { width: 100%; }
+#search input[type="search"] { background-color: hsl(0,100%,100%); font-size:1.1rem; border: 1px solid hsl(0,100%,100%); height:40%; outline: none; }
+/* 教材此处为 input[type="submit"]，本项目用的是 button 元素，选择器一并兼容 */
+#search input[type="submit"], #search button { background-color: hsl(85, 55%, 50%); font-size:1.1rem; border: 1px solid hsl(0,100%,100%); padding: 0 18px; color:hsl(40,95%,70%); height:40%; white-space: nowrap; cursor: pointer; }
+/* 导航菜单 */
+nav { background-color: hsl(85, 80%, 90%);}
+
+/* ---------- 3. 内容 ---------- */
+/* 1) 内容顶部 */
+/* 图书分类背景 */
+#classify { background-color: hsla(85, 60%, 60%, 0.1); }
+/* 横幅广告外观 */
+#banner { background-color: hsla(85, 60%, 60%, 0.1); }
+/* 教材用 #banner dl 竖向排列、dt 用 order:1 排到图片下方；本项目横幅为 a>img + ol，同样按列排列 */
+#banner { display: flex; flex-flow: column; }
+#banner img { width: 100%; height: auto; display: block; }
+/* 轮播页码排到横幅图片下方并居中（教材为 #banner dt，本项目为 ol#banner-nav） */
+#banner-nav { display: flex; justify-content: center; align-items: center; padding: 8px 0; }
+/* 设置轮播页码超链接外观为圆形 */
+#banner-nav li a { display: flex; justify-content: center; align-items: center; width:24px; height:24px; border-radius:50%; padding: 0 0 1px 0; margin:0 3px; background-color:hsl(85, 55%, 50%); color:hsl(0, 100%, 100%); text-decoration:none; font-size:0.8rem; }
+/* 用户新闻外观 */
+#user-news { background-color: hsla(85, 60%, 60%, 0.1); padding:12px; }
+#user div{line-height: 3rem;}
+#date-time{font-size: 0.9rem;}
+/* 设置超链接新人福利和 VIP 会员外观 */
+#user #btn-new, #user #btn-vip { background-color: hsl(0,100%,50%); color: hsl(0,100%,100%); padding: 3px 12px; font-size: 0.8rem; border-radius: 50%; }
+/* 快报标题条（教材写在 #user h4，本项目 h4 位于 #news 内） */
+#news h4 { text-align: center; background-color: hsl(85, 55%, 50%); color: hsl(0,100%,100%); padding: 3px 0px; margin: 12px 0px;}
+/* 设置新闻列表项内容溢出部分不显示，溢出部分用省略号替代显示 */
+#news li { list-style-image: url(../images/bullet.png); list-style-position: inside; overflow: hidden; text-overflow: ellipsis; max-width: 240px; white-space: nowrap; }
+
+/* 2) 主要内容 */
+/* 左边内容 */
+#main-content-left { background-color: hsla(85, 60%, 60%, 0.1); }
+/* 最近新书标志绝对定位在左上角 */
+.mark{background-color: hsl(150, 40%, 30%); color: hsl(0,100%,100%); position: absolute; border-radius: 50%; min-width: 36px; min-height: 35px; font-size: 1rem; text-align: center; padding-top: 6px; padding-left: 2px; box-sizing: border-box; z-index: 1; top:5px; left:5px;}
+/* 最近促销标志绝对定位在左上角 */
+.mark1{background-color: hsl(0,100%,50%); color: hsl(0,100%,100%); position: absolute; border-radius: 50%; min-width: 36px; min-height: 35px; font-size: 1rem; text-align: center; padding-top: 6px; padding-left: 2px; box-sizing: border-box; z-index: 1; top:5px; left:5px;}
+/* 本周推荐、最近新书、最近促销单元内容按列显示 */
+.description, .recommend-description, .new-description { display: flex; flex-flow: column; align-items: center; position: relative; padding: 5px;}
+.description h3, .recommend-description h3, .new-description h3{margin: 10px 0px; text-align: center;}
+.description span, .recommend-description span, .new-description span{ align-self: flex-start; }
+
+/* 4) 右边栏 */
+aside { background-color: hsla(85, 60%, 60%, 0.1); }
+/* 版权信息背景色 */
+#copyright{background-color: hsla(85, 60%, 60%, 0.1); padding: 18px 0px;}
+
+/* ==========================================================
+   4. 补充：教材 11.6 只讲外观取值，下面是与布局、交互配套的必要样式
+   ========================================================== */
+body { font-size: 14px; line-height: 1.6; background-color: hsl(0, 0%, 100%); }
+img { border: 0; }
+#top-advert img { display: block; }
+
+/* 页眉里的 logo 与购物车 */
+#logo img { width: auto; max-height: 64px; }
+#cart-position { position: relative; cursor: pointer; }
+#cart-position > .icon-cart { font-size: 26px; }
+#dropdown-cart {
+    display: none; position: absolute; top: 100%; right: 0; width: 280px;
+    background-color: hsl(0, 0%, 100%); border: 1px solid hsl(85, 55%, 50%);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .15); z-index: 1000;
+}
+#cart-position:hover #dropdown-cart { display: block; }
+#dropdown-cart li { display: flex; align-items: center; padding: 10px; border-bottom: 1px dashed hsl(85, 60%, 80%); }
+#dropdown-cart .cart-thumb { width: 60px; flex: 0 0 60px; }
+#dropdown-cart .cart-thumb img { width: 60px; height: 60px; }
+#dropdown-cart .cart-title { margin-left: 10px; font-size: 0.85rem; }
+#btn-cart { justify-content: center; background-color: hsl(85, 55%, 50%); }
+#btn-cart a { color: hsl(0, 0%, 100%); }
+
+/* 导航一级菜单与二级下拉 */
+nav > ul > li > a { display: block; line-height: 44px; }
+nav > ul > li:first-child > a,
+nav > ul > li:hover > a { background-color: hsl(85, 60%, 80%); }
+nav li ul {
+    display: none; position: absolute; left: 0; top: 100%; width: 100%;
+    background-color: hsl(0, 0%, 100%); border: 1px solid hsl(85, 55%, 50%); z-index: 1000;
+}
+nav li:hover ul { display: block; }
+nav li ul li a { display: block; line-height: 32px; font-size: 0.85rem; }
+nav li ul li a:hover { background-color: hsl(85, 80%, 90%); }
+
+/* 图书分类与栏目标题条 */
+#classify > h3 { padding-bottom: 6px; }
+#classify > ul > li { font-weight: bold; margin: 8px 0 4px; }
+#classify ul ul li { font-weight: normal; font-size: 0.8rem; }
+#banner-nav li.on a, #banner-nav li a:hover { background-color: hsl(85, 55%, 35%); }
+
+.title { display: flex; align-items: center; justify-content: space-between; height: 36px; padding-left: 10px; margin: 12px 0 10px; background-color: hsl(85, 60%, 85%); }
+.title h3 { display: flex; align-items: center; font-size: 0.95rem; }
+.title h3 [class^="icon-"] { margin-right: 6px; }
+.title > a { height: 36px; line-height: 36px; padding: 0 16px; background-color: hsl(85, 55%, 50%); color: hsl(0, 0%, 100%); font-size: 0.8rem; }
+.title > a:hover { background-color: hsl(85, 55%, 40%); }
+.title-cover { display: none; }
+
+/* 图书卡片文字 */
+.content-item img { display: block; }
+.content-item h3 { font-size: 0.85rem; line-height: 20px; height: 40px; overflow: hidden; }
+.content-item > div > span { font-size: 0.8rem; margin-right: 8px; }
+
+/* 鼠标悬停浮出图书简介 */
+.description-text { display: none; }
+.content-item:hover .description-text {
+    display: block; position: absolute; left: 4px; top: 100%; width: 200px; padding: 8px;
+    background-color: hsl(0, 0%, 100%); border: 1px solid hsl(85, 55%, 50%);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .2); z-index: 20;
+}
+.description-text p { font-size: 0.8rem; line-height: 1.7; }
+
+/* 右侧边栏 */
+
+#partner .title { margin-top: 0; }
+#partner li { padding: 4px 0; font-size: 0.85rem; }
+#about img { height: 180px; object-fit: cover; }
+#about p { font-size: 0.8rem; padding-top: 6px; }
+
+/* 页脚与地址 */
+footer .col h4 { margin-bottom: 6px; }
+footer .col a { display: block; font-size: 0.8rem; line-height: 24px; }
+address { font-style: normal; text-align: center; font-size: 0.8rem; padding: 4px 0 12px; }
+
+/* ==========================================================
+   5. 伪类和伪元素样式（教材 12.5 “叮叮书店”项目首页伪类和伪元素样式设计）
+   ========================================================== */
+
+/* ---------- 1. 栏目图标 ---------- */
+/* 栏目标题字体 */
+@font-face {
+    font-family: 'FontAwesome';
+    /* 教材原文先写 woff、再用第二条 src 覆盖为 woff2/eot/svg，这里合并为一条 src 并补 format() */
+    src: url('../fonts/fontawesome-webfont.woff2') format('woff2'),
+         url('../fonts/fontawesome-webfont.woff') format('woff'),
+         url('../fonts/fontawesome-webfont.eot') format('embedded-opentype'),
+         url('../fonts/fontawesome-webfont.svg') format('svg');
+    font-weight: normal;
+    font-style: normal;
+}
+/* 设置栏目标题图标样式 */
+[class^="icon"], [class*=" icon"] {
+    font-family: 'FontAwesome'; font-size: 1.5rem; display: flex;
+    align-items: center; float: left; margin-right: 0.5rem;
+    font-weight: normal; color: hsl(85, 55%, 40%);
+}
+/* 本周推荐标题图标 */
+.icon-book::before { content: "\f02d"; }
+/* 最近新书标题图标 */
+.icon-new::before { content: "\f044"; }
+/* 图书分类标题图标 */
+.icon-classify::before { content: "\f022"; }
+/* 最近促销标题图标 */
+.icon-sale::before { content: "\f295"; }
+/* 畅销图书标题图标 */
+.icon-sell::before { content: "\f073"; }
+/* 合作伙伴标题图标 */
+.icon-partner::before { content: "\f2b5"; }
+/* 关于书店标题图标 */
+.icon-about::before { content: "\f143"; }
+/* 客户服务标题图标，在 contact.html 页面上 */
+.icon-contact::before { content: "\f199"; }
+/* 购物车标题图标 */
+.icon-cart::before { content: "\f07a"; }
+
+/* 标题分隔线 */
+.title {
+    border-bottom: hsl(85, 55%, 50%) solid 1px; padding-bottom: 1px;
+    margin-bottom: 0.6rem; display: flex; justify-content: space-between;
+}
+
+/* ---------- 2. 通用超链接伪类 ---------- */
+/* 通用超链接伪类 */
+a { text-decoration: none; }
+a:hover { color: hsl(85, 55%, 50%); }
+/* 图书分类和合作伙伴超链接伪类 */
+#partner { margin: 20px 0px; }
+#classify li a, #partner li a { text-decoration: none; color: hsl(150, 40%, 30%); }
+#classify a:hover, #partner a:hover { text-decoration: none; color: hsl(85, 55%, 50%); }
+#classify ul { margin: 0.4rem; }
+
+/* ---------- 3. 本周推荐、最近新书、最近促销购物车图标 ---------- */
+/* 本周推荐、最近新书、最近促销单元内容购物车超链接伪类 */
+/* 教材为 .main-content-cart 外层套 .icon-cart，本项目两个类名写在同一元素上，两种写法都兼容 */
+.main-content-cart.icon-cart, .main-content-cart .icon-cart { font-size: 1rem; }
+.main-content-cart {
+    align-self: flex-end; background-color: hsla(85, 55%, 50%, 0.4);
+    border-radius: 50%; padding: 6px 6px 6px 6px;
+}
+/* 教材的 align-self 写在伸缩项目上，本项目需提高优先级覆盖 .recommend-description span */
+.recommend-description .main-content-cart, .new-description .main-content-cart,
+.description .main-content-cart { align-self: flex-end; }
+.main-content-cart:hover { background-color: hsl(150, 40%, 30%); }
+.main-content-cart:hover, .main-content-cart:hover .icon-cart { color: hsl(0, 0%, 100%); }
+
+/* ---------- 4. 畅销图书 ---------- */
+/* 畅销图书样式 */
+#best-selling { margin-bottom: 10px; }
+/* 教材未写计数器复位，这里补上，保证编号从 1 开始 */
+#best-selling ul { margin-top: 1rem; counter-reset: listxh; }
+#best-selling li::before {
+    content: counter(listxh); background: hsl(85, 55%, 50%);
+    padding: 2px 6px; color: hsl(0, 0%, 100%); margin-right: 5px;
+    vertical-align: top; float: left;
+}
+/* 内容较多时，溢出部分隐藏，不换行，溢出部分用省略号替代 */
+#best-selling li {
+    counter-increment: listxh; overflow: hidden; white-space: nowrap;
+    text-overflow: ellipsis; margin-top: 8px;
+    border-bottom: hsl(0, 0%, 80%) dashed 1px; max-width: 230px;
+}
+.p-img img { width: 80px; height: 80px; }
+#best-selling .curr .p-img { float: left; }
+#best-selling .curr .p-name strong { color: hsl(0, 100%, 50%); font-size: 1rem; }
+#best-selling .curr .p-name del { font-size: 1rem; }
+#best-selling .curr { display: none; }
+#best-selling a { color: hsl(0, 0%, 0%); text-decoration: none; font-size: 1rem; }
+#best-selling li:hover { text-shadow: 1px 4px 4px hsl(85, 55%, 50%); white-space: normal; }
+#best-selling li:hover .selling { display: none; }
+#best-selling li:hover .curr { display: block; }
